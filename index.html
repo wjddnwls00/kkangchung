@@ -28,7 +28,7 @@ body{
   user-select:none;-webkit-user-select:none;touch-action:none;
 }
 .app{
-  width:min(92vw,460px,calc(100dvh - 300px));min-width:260px;
+  width:min(92vw,460px,calc(100dvh - 240px));min-width:260px;
   display:flex;flex-direction:column;gap:14px;
   padding:max(16px,env(safe-area-inset-top)) 0 max(16px,env(safe-area-inset-bottom));
 }
@@ -107,7 +107,8 @@ button.primary{background:var(--v3);color:#14162b} button.primary:hover{backgrou
 .seg button.on{background:var(--ink);color:#14162b}
 .opts{flex-wrap:wrap}
 .seg button{padding:7px 9px}
-body.big .app{width:min(94vw,720px,calc(100dvh - 300px))}
+body.big .app{width:min(96vw,960px,calc(100dvh - 205px));gap:10px}
+body.big h1 small{display:none}
 body.big .face{box-shadow:none;border-radius:20%;font-size:calc(var(--u)*.62)}
 body.big .tile.sel .face{box-shadow:0 0 0 2px #fff,0 4px 10px rgba(0,0,0,.5)}
 body.big .tile.merge-target .face{box-shadow:0 0 0 2px var(--gold),0 0 10px var(--gold)}
@@ -550,7 +551,7 @@ function load(){
     markers = Array.isArray(s.mk) ? s.mk.filter(m => m && inside(m.r, m.c) && !grid[m.r][m.c] && okV(m.v)).slice(0, K)
       : Array.isArray(s.marker) && inside(s.marker[0], s.marker[1]) && !grid[s.marker[0]][s.marker[1]] ? [{ r:s.marker[0], c:s.marker[1], v:okV(s.nextV) ? s.nextV : 1 }] : [];
     if (!markers.length) rollMarkers();
-    if (!anyMove() || (LIMIT && moves >= LIMIT)) return false;
+    if (!anyMove() || (LIMIT && (moves >= LIMIT || moves === 0))) return false;   // 시작도 안 한 이벤트 판은 새로 깔기
     drawMarker(); setTip(); return true;
   } catch { return false; }
 }
@@ -604,7 +605,7 @@ function setSize(n){
   if (busy) return;
   N = SIZES.includes(n) ? n : 5; store.set(SIZE_KEY, N);
   const big = N === BIG;
-  MAX = big ? 5 : N === 6 ? 4 : N - 1;   // 6×6은 5만 만들어도 폭발 K = big ? 3 : 1; R = big ? 2 : 1; LIMIT = big ? 100 : 0;
+  MAX = big ? 5 : N === 6 ? 4 : N - 1; K = big ? 3 : 1; R = big ? 2 : 1; LIMIT = big ? 100 : 0;   // 6×6은 5만 만들어도 폭발
   boardEl.style.setProperty('--gap', big ? '2px' : '8px'); document.body.classList.toggle('big', big);
   boardEl.style.setProperty('--n', N);
   cellsEl.innerHTML = '';
