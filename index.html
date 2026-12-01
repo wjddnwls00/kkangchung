@@ -534,7 +534,7 @@ function newGame(){
   reset();
   do {
     tilesEl.innerHTML = ''; grid.forEach(row => row.fill(null));
-    for (const v of (LIMIT ? Array.from({ length:160 }, () => 1 + (Math.random() * 3 | 0)) : [1, 1, 1, 2])){ const [r, c] = pick(empties()); makeTile(v, r, c); }
+    for (const v of (LIMIT ? Array.from({ length:220 }, () => 1 + (Math.random() * 3 | 0)) : [1, 1, 1, 2])){ const [r, c] = pick(empties()); makeTile(v, r, c); }
   } while (!anyMove());
   rollMarkers(); if (!LIMIT && markers[0]) markers[0].v = 1; drawMarker(); setTip(); save();
 }
