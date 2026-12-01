@@ -200,7 +200,7 @@ html[lang="en"] .stat{min-width:56px;padding:7px 8px}
       <li><span class="chip" style="background:var(--v3)">3</span><div>타일은 <b>자기 숫자만큼 정확히</b> 뜁니다.<em>3은 딱 3칸. 중간의 타일은 뛰어넘어요.</em></div></li>
       <li><span class="chip" style="background:var(--v2)">2</span><div><b>같은 숫자</b> 위에 착지하면 합쳐져 +1.<em>다른 숫자 위나 판 밖으로는 못 뛰어요.</em></div></li>
       <li><span class="chip" style="background:var(--v1)">1</span><div>합쳐진 타일이 같은 방향으로 또 같은 숫자를 만나면 <b>연쇄</b>!<em>연쇄할수록 점수가 배로 늘어요.</em></div></li>
-      <li><span class="chip" id="helpChip" style="background:var(--v4)">4</span><div><span id="helpMax">4</span> 두 개가 만나면 <b>폭발</b>해서 주변 3×3을 비웁니다.<em>가장 큰 숫자는 판 크기보다 1 작아요. 판을 정리할 유일한 방법!</em></div></li>
+      <li><span class="chip" id="helpChip" style="background:var(--v4)">4</span><div><span id="helpMax">4</span> 두 개가 만나면 <b>폭발</b>해서 주변 3×3을 비웁니다.<em>판을 정리할 유일한 방법이에요!</em></div></li>
       <li><span class="chip" style="background:none;border:2px dashed var(--dim);color:var(--dim);box-shadow:none">1</span><div>움직일 때마다 <b>점선 칸</b>에 새 타일이 생겨요.<em>더 뛸 수 있는 타일이 없으면 끝!</em></div></li>
       <li><span class="chip" style="background:var(--v5)">🎉</span><div><b>20×20 이벤트 판</b>은 100수 안에 최고 점수를 노려요.<em>한 번에 타일 3개가 생기고, 5 두 개가 만나면 5×5가 터져요.</em></div></li>
     </ul>
@@ -303,7 +303,7 @@ if (LANG === 'en'){
     '#help .rules li:nth-child(1) div':'A tile hops <b>exactly its own number</b> of cells.<em>A 3 moves exactly 3. It jumps over tiles in between.</em>',
     '#help .rules li:nth-child(2) div':'Land on the <b>same number</b> to merge into +1.<em>You can\'t land on a different number or off the board.</em>',
     '#help .rules li:nth-child(3) div':'If the merged tile meets its new number in the same direction, it <b>chains</b>!<em>Each chain step multiplies the points.</em>',
-    '#help .rules li:nth-child(4) div':'Two <span id="helpMax">4</span>s <b>burst</b> and clear the 3×3 around them.<em>The top number is one less than the board size. It\'s the only way to clear space!</em>',
+    '#help .rules li:nth-child(4) div':'Two <span id="helpMax">4</span>s <b>burst</b> and clear the 3×3 around them.<em>It\'s the only way to clear space!</em>',
     '#help .rules li:nth-child(5) div':'Every move, a new tile appears on the <b>dashed cell</b>.<em>No tile can hop? Game over!</em>',
     '#help .rules li:nth-child(6) div':'The <b>20×20 event board</b> is a 100-move score attack.<em>Three tiles appear per move, and two 5s burst a 5×5 area.</em>',
     '#btnHelpOk':'Start', '#newBest':'🎉 New best!', '#over h2':'No more hops',
@@ -604,7 +604,7 @@ function setSize(n){
   if (busy) return;
   N = SIZES.includes(n) ? n : 5; store.set(SIZE_KEY, N);
   const big = N === BIG;
-  MAX = big ? 5 : N - 1; K = big ? 3 : 1; R = big ? 2 : 1; LIMIT = big ? 100 : 0;
+  MAX = big ? 5 : N === 6 ? 4 : N - 1;   // 6×6은 5만 만들어도 폭발 K = big ? 3 : 1; R = big ? 2 : 1; LIMIT = big ? 100 : 0;
   boardEl.style.setProperty('--gap', big ? '2px' : '8px'); document.body.classList.toggle('big', big);
   boardEl.style.setProperty('--n', N);
   cellsEl.innerHTML = '';
