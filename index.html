@@ -349,8 +349,10 @@ const inside = (r, c) => r >= 0 && c >= 0 && r < N && c < N;
 const cellEl = (r, c) => cellsEl.children[r * N + c];
 function empties(){ const e = []; for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) if (!grid[r][c]) e.push([r, c]); return e; }
 const pick = a => a[Math.random() * a.length | 0];
+// 이벤트 판의 시작 타일: 1 50%, 2 30%, 3 15%, 4 5%
+function bigStartValue(){ const q = Math.random(); return q < .5 ? 1 : q < .8 ? 2 : q < .95 ? 3 : 4; }
 function spawnValue(){
-  if (LIMIT) return 1 + (Math.random() * 3 | 0);   // 이벤트 판은 1~3이 고르게 나와 연쇄가 잘 생긴다
+  if (LIMIT){ const q = Math.random(); return q < .55 ? 1 : q < .85 ? 2 : 3; }   // 이벤트 판의 새 타일: 1 55%, 2 30%, 3 15%
   const lvl = Math.min(bursts, 4), p = Math.random();
   return Math.min(MAX - 1, p < .75 - .05 * lvl ? 1 : p < .97 - .02 * lvl ? 2 : 3);
 }
@@ -534,7 +536,7 @@ function newGame(){
   reset();
   do {
     tilesEl.innerHTML = ''; grid.forEach(row => row.fill(null));
-    for (const v of (LIMIT ? Array.from({ length:220 }, () => 1 + (Math.random() * 3 | 0)) : [1, 1, 1, 2])){ const [r, c] = pick(empties()); makeTile(v, r, c); }
+    for (const v of (LIMIT ? Array.from({ length:220 }, bigStartValue) : [1, 1, 1, 2])){ const [r, c] = pick(empties()); makeTile(v, r, c); }
   } while (!anyMove());
   rollMarkers(); if (!LIMIT && markers[0]) markers[0].v = 1; drawMarker(); setTip(); save();
 }
